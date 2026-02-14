@@ -546,6 +546,26 @@ Welcome to PawSama! This guide will help you navigate the platform and reunite w
 - Try a different browser
 - Check your internet connection
 
+### Map and Location Issues
+
+**Problem: Google Maps error - "BillingNotEnabledMapError"**
+- This error occurs when Google Maps billing is not enabled
+- **For Developers**: Enable billing in Google Cloud Console:
+  1. Go to [Google Cloud Console](https://console.cloud.google.com/)
+  2. Select your project
+  3. Navigate to "APIs & Services" > "Billing"
+  4. Link a billing account to your project
+  5. Ensure "Maps JavaScript API" and "Geocoding API" are enabled
+  6. Wait a few minutes for changes to take effect
+- **For Users**: Contact support if you see this error - the map will show a fallback list view instead
+- Note: Google Maps offers $200 free credit per month, which covers most small to medium usage
+
+**Problem: Map not loading or showing error**
+- Check your internet connection
+- The app will show a list view as fallback if the map fails
+- Try refreshing the page
+- Contact support if the issue persists
+
 ---
 
 ## Getting Help

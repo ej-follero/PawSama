@@ -31,6 +31,22 @@ export async function GET(request: NextRequest) {
     const response = await fetch(url)
     const data = await response.json()
 
+    // Handle billing errors specifically
+    if (data.error_message && (
+      data.error_message.includes("BillingNotEnabled") ||
+      data.error_message.includes("billing") ||
+      data.status === "REQUEST_DENIED"
+    )) {
+      return NextResponse.json(
+        { 
+          error: "Google Maps billing not enabled", 
+          details: "Please enable billing in Google Cloud Console to use geocoding services",
+          status: data.status 
+        },
+        { status: 402 } // Payment Required
+      )
+    }
+
     if (data.status === "OK" && data.results && data.results[0]) {
       const result = data.results[0]
       const location = result.geometry.location
@@ -44,7 +60,7 @@ export async function GET(request: NextRequest) {
     }
 
     return NextResponse.json(
-      { error: "Geocoding failed", details: data.status },
+      { error: "Geocoding failed", details: data.status, errorMessage: data.error_message },
       { status: 400 }
     )
   } catch (error) {
